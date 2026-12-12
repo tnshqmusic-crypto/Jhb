@@ -1,0 +1,290 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Default: Luminous Starlight Ivory & Royal Sapphire-Gold Observatory */
+    --c-bg: #f5f1e8;
+    --c-surface: #ffffff;
+    --c-surface-soft: #faf7f0;
+    --c-elevated: #f2ece0;
+    --c-ink: #131b36;
+    --c-body: #343d59;
+    --c-muted: #5d6682;
+    --c-gold: #9a6c18;
+    --c-gold-bright: #c99738;
+    --c-gold-soft: rgba(154, 108, 24, 0.11);
+    --c-line: rgba(19, 27, 54, 0.12);
+    --c-line-gold: rgba(154, 108, 24, 0.34);
+    --c-emerald: #0d7a52;
+    --c-emerald-soft: rgba(13, 122, 82, 0.10);
+    --c-amber: #a1550d;
+    --c-amber-soft: rgba(161, 85, 13, 0.10);
+    --c-ruby: #8a1830;
+    --c-ruby-ink: #ffffff;
+    --c-danger: #b4232e;
+    --c-nav-bg: rgba(248, 245, 238, 0.88);
+    --c-shadow: 0 18px 46px -22px rgba(19, 27, 54, 0.16);
+    --c-on-gold: #1c1506;
+    --c-grid-stroke: #1b2854;
+    --c-grid-opacity: 0.045;
+  }
+
+  html[data-theme="cosmos"] {
+    /* Optional Alternate: Crisp Luminous Midnight Sapphire Cosmos (no muddy browns!) */
+    --c-bg: #0b1226;
+    --c-surface: #121c38;
+    --c-surface-soft: #0f1730;
+    --c-elevated: #1a274c;
+    --c-ink: #f7f3ea;
+    --c-body: #cdd5e8;
+    --c-muted: #96a4c7;
+    --c-gold: #e6c26e;
+    --c-gold-bright: #f5da92;
+    --c-gold-soft: rgba(230, 194, 110, 0.14);
+    --c-line: rgba(200, 214, 246, 0.14);
+    --c-line-gold: rgba(230, 194, 110, 0.38);
+    --c-emerald: #5dd3a0;
+    --c-emerald-soft: rgba(93, 211, 160, 0.12);
+    --c-amber: #f5b971;
+    --c-amber-soft: rgba(245, 185, 113, 0.12);
+    --c-ruby: #b8294a;
+    --c-ruby-ink: #fff8ea;
+    --c-danger: #ff9e9e;
+    --c-nav-bg: rgba(11, 18, 38, 0.86);
+    --c-shadow: 0 22px 54px -20px rgba(3, 6, 18, 0.65);
+    --c-on-gold: #191306;
+    --c-grid-stroke: #e6c26e;
+    --c-grid-opacity: 0.055;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--c-bg);
+    color: var(--c-ink);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    transition: background-color 280ms ease, color 280ms ease;
+  }
+
+  html[data-theme="cosmos"] {
+    color-scheme: dark;
+  }
+
+  html:not([data-theme="cosmos"]) {
+    color-scheme: light;
+  }
+
+  body {
+    background:
+      radial-gradient(1100px 680px at 86% -4%, rgba(201, 151, 56, 0.14), transparent 62%),
+      radial-gradient(920px 620px at 4% 28%, rgba(44, 68, 138, 0.09), transparent 60%),
+      radial-gradient(980px 640px at 56% 96%, rgba(138, 24, 48, 0.055), transparent 62%),
+      var(--c-bg);
+    min-height: 100vh;
+    overflow-x: clip;
+    letter-spacing: 0.005em;
+  }
+
+  html[data-theme="cosmos"] body {
+    background:
+      radial-gradient(1200px 760px at 84% -6%, rgba(201, 151, 56, 0.18), transparent 62%),
+      radial-gradient(980px 680px at 6% 34%, rgba(84, 52, 156, 0.24), transparent 62%),
+      radial-gradient(1080px 720px at 56% 92%, rgba(24, 92, 132, 0.22), transparent 64%),
+      var(--c-bg);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Sacred subtle geometric backdrop */
+.sacred-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%239A6C18' stroke-width='0.6' stroke-opacity='0.055'%3E%3Ccircle cx='60' cy='60' r='34'/%3E%3Ccircle cx='60' cy='60' r='14'/%3E%3Cpath d='M60 0L120 60L60 120L0 60Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+html[data-theme="cosmos"] .sacred-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23E6C26E' stroke-width='0.6' stroke-opacity='0.055'%3E%3Ccircle cx='60' cy='60' r='34'/%3E%3Ccircle cx='60' cy='60' r='14'/%3E%3Cpath d='M60 0L120 60L60 120L0 60Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Deep-space glass observatory window (always rich royal sapphire night!) */
+.sky-portal {
+  background:
+    radial-gradient(640px 420px at 78% 16%, rgba(230, 194, 110, 0.16), transparent 64%),
+    radial-gradient(560px 400px at 20% 82%, rgba(92, 62, 168, 0.28), transparent 64%),
+    linear-gradient(155deg, #0e1836 0%, #14224b 52%, #0d142c 100%);
+  box-shadow: 0 28px 64px -26px rgba(12, 20, 48, 0.55);
+}
+
+/* Tactile 3D flip card helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Radiant metallic headline gradient */
+.gold-text {
+  background: linear-gradient(135deg, #131b36 0%, #1f2e61 48%, #9a6c18 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme="cosmos"] .gold-text {
+  background: linear-gradient(180deg, #ffffff 8%, #f4d98d 56%, #cfa041 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--c-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-line-gold);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-gold);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee-scroll 75s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Orbit animations */
+@keyframes slow-spin {
+  to { transform: rotate(360deg); }
+}
+.animate-slow-spin {
+  animation: slow-spin 160s linear infinite;
+}
+
+@keyframes preview-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.shimmer-bar {
+  background: linear-gradient(90deg, var(--c-gold-soft) 25%, rgba(201,151,56,0.22) 50%, var(--c-gold-soft) 75%);
+  background-size: 200% 100%;
+  animation: preview-shimmer 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-slow-spin,
+  .shimmer-bar {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Heirloom Printable PDF Report */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #17130f !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print,
+  header,
+  footer,
+  canvas,
+  #hero-section,
+  #explorer-bar,
+  #match-section,
+  #today-section,
+  #tools-section,
+  #library-section,
+  #planetarium-section,
+  #calculators-section,
+  #rare-vault-section,
+  #academy-section,
+  #services-section,
+  #reviews-section,
+  #book-section,
+  #faq-section,
+  #trust-strip,
+  #nakshatra-marquee {
+    display: none !important;
+  }
+  #kundli-section {
+    padding: 0 !important;
+    border: none !important;
+    display: block !important;
+  }
+  #kundli-print-area {
+    display: block !important;
+    background: #ffffff !important;
+    color: #17130f !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-panel {
+    display: block !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 18px;
+    border-color: #d6c5a3 !important;
+    background: #fffdf8 !important;
+    color: #17130f !important;
+  }
+  .print-dark-text {
+    color: #17130f !important;
+  }
+  .print-accent-text {
+    color: #7a1428 !important;
+  }
+}

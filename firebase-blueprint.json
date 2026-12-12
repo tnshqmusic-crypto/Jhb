@@ -1,0 +1,262 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user birth profile, practice progress, and UI preferences synced across devices.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name for charts and bookings.",
+          "maxLength": 100
+        },
+        "dob": {
+          "type": "string",
+          "description": "Birth date YYYY-MM-DD.",
+          "maxLength": 32
+        },
+        "tob": {
+          "type": "string",
+          "description": "Birth time HH:MM.",
+          "maxLength": 32
+        },
+        "pob": {
+          "type": "string",
+          "description": "Birth place city/region.",
+          "maxLength": 120
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["ivory", "cosmos"],
+          "description": "Preferred visual theme."
+        },
+        "lang": {
+          "type": "string",
+          "enum": ["en", "hi"],
+          "description": "Preferred language (English or Hindi/Hinglish)."
+        },
+        "malaCount": {
+          "type": "integer",
+          "description": "Total completed 108-bead Japa Malas."
+        },
+        "quizBestScore": {
+          "type": "integer",
+          "description": "Best score on the 10-question Vedic Astrology Quiz."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "name", "dob", "tob", "pob", "updatedAt"]
+    },
+    "ChartUnlock": {
+      "title": "ChartUnlock",
+      "description": "Verified report unlock entitlement granted by an admin after confirming UPI UTR payment.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chartId": {
+          "type": "string",
+          "description": "Deterministic chart identifier.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "dob": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "tob": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "pob": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "kundli": {
+          "type": "boolean",
+          "description": "Whether the Full Kundli report is unlocked."
+        },
+        "year": {
+          "type": "boolean",
+          "description": "Whether the Year Ahead forecast is unlocked."
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "verifiedBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "chartId", "kundli", "year", "orderId", "verifiedBy", "verifiedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "UPI payment booking or report unlock order awaiting or completing admin UTR verification.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["kundli", "year", "bundle", "consultation"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "amount": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "dob": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "tob": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "pob": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "partnerDetails": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "question": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "utr": {
+          "type": "string",
+          "minLength": 12,
+          "maxLength": 12,
+          "pattern": "^[0-9]{12}$"
+        },
+        "chartId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "verified", "rejected"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "uid",
+        "kind",
+        "title",
+        "amount",
+        "name",
+        "email",
+        "dob",
+        "tob",
+        "pob",
+        "utr",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-managed administrator allowlist record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user birth profile and preferences."
+    },
+    "/users/{uid}/unlocks/{unlockId}": {
+      "schema": { "$ref": "#/entities/ChartUnlock" },
+      "description": "Verified report unlocks granted upon admin UTR confirmation."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer UPI orders for reports and email consultations."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator lookup documents (client writes forbidden)."
+    }
+  }
+}

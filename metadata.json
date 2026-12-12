@@ -1,0 +1,6 @@
+{
+  "name": "Vedastro",
+  "description": "Vedic and Tantrik astrology studio with instant Kundli reports, 16 divisional charts, Kundli Milan, live Panchang and Choghadiya, Prashna oracle, numerology, and honest consultations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
